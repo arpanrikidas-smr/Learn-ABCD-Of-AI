@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about RAG (Retrieval-Augmented Generation) - how to give AI access to external knowledge, documents, and real-time information.">
+    <meta name="keywords" content="RAG, Retrieval-Augmented Generation, AI, Vector Database, Document Q&A, Knowledge Management">
+    <title>RAG (Retrieval-Augmented Generation) - ABCD of AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style-enhanced.css">
+    <link rel="stylesheet" href="../css/diagrams.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1 class="logo"><a href="../index.html"><img src="../images/AD.png" alt="AD Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">ABCD of AI</a></h1>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Learnings ▾</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🤖</span>
+                                <div>
+                                    <strong>Text AI (LLMs) ›</strong>
+                                    <small>Understand and generate text</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../learnings/llm/index.html" class="submenu-item">
+                                        <span class="submenu-icon">📖</span>
+                                        <div>
+                                            <strong>What is LLM?</strong>
+                                            <small>Understanding Large Language Models</small>
+                                        </div>
+                                    </a>
+                                    <a href="../learnings/llm/best-practices.html" class="submenu-item">
+                                        <span class="submenu-icon">✨</span>
+                                        <div>
+                                            <strong>Best Practices</strong>
+                                            <small>How to use LLMs effectively</small>
+                                        </div>
+                                    </a>
+                                    <a href="../learnings/llm/problems.html" class="submenu-item">
+                                        <span class="submenu-icon">⚠️</span>
+                                        <div>
+                                            <strong>Problems & Limitations</strong>
+                                            <small>What LLMs cannot do</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="../learnings/rag.html" class="dropdown-item">
+                                <span class="dropdown-icon">📚</span>
+                                <div>
+                                    <strong>AI With Memory (RAG)</strong>
+                                    <small>Access documents and databases</small>
+                                </div>
+                            </a>
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🎯</span>
+                                <div>
+                                    <strong>Agentic AI ›</strong>
+                                    <small>Autonomous AI that plans and acts</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../learnings/agentic/index.html" class="submenu-item">
+                                        <span class="submenu-icon">🤖</span>
+                                        <div>
+                                            <strong>What is Agentic AI?</strong>
+                                            <small>Understanding autonomous AI agents</small>
+                                        </div>
+                                    </a>
+                                    <a href="../learnings/agentic/tool-calling.html" class="submenu-item">
+                                        <span class="submenu-icon">🔧</span>
+                                        <div>
+                                            <strong>Tool Calling</strong>
+                                            <small>Give AI access to functions and APIs</small>
+                                        </div>
+                                    </a>
+                                    <a href="../learnings/agentic/mcp.html" class="submenu-item">
+                                        <span class="submenu-icon">🔌</span>
+                                        <div>
+                                            <strong>MCP Server</strong>
+                                            <small>Universal protocol to connect tools</small>
+                                        </div>
+                                    </a>
+                                    <a href="../learnings/agentic/full-workflow.html" class="submenu-item">
+                                        <span class="submenu-icon">🔄</span>
+                                        <div>
+                                            <strong>Full Workflow</strong>
+                                            <small>Complete agentic AI system</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="../news.html">News</a></li>
+                    <li><a href="../about.html">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">RAG (Retrieval-Augmented Generation)</h1>
+                <p class="hero-subtitle">Giving AI Access to External Knowledge</p>
+            </div>
+        </section>
+
+        <article class="container">
+            <section class="content-section">
+                <h2>What Is RAG?</h2>
+                <p>Retrieval-Augmented Generation (RAG) combines the power of Large Language Models with the ability to retrieve relevant information from external knowledge bases, databases, or documents. Instead of relying solely on training data, RAG systems can access up-to-date, domain-specific information to provide accurate, grounded responses.</p>
+
+                <!-- Visual Diagram: What is RAG -->
+                <div class="diagram-container">
+                    <h3 class="diagram-title">🎯 RAG Components</h3>
+                    <div class="concept-map">
+                        <div class="concept-central">
+                            Retrieval-Augmented Generation
+                        </div>
+                        <div class="concept-branches">
+                            <div class="concept-branch">
+                                <div class="block block-primary">
+                                    <div class="block-header">
+                                        <span class="block-icon">🔍</span>
+                                        <span>Retrieval</span>
+                                    </div>
+                                    <div class="block-content">
+                                        Find relevant information from knowledge base
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="concept-branch">
+                                <div class="block block-info">
+                                    <div class="block-header">
+                                        <span class="block-icon">🧠</span>
+                                        <span>Augmentation</span>
+                                    </div>
+                                    <div class="block-content">
+                                        Enhance prompts with retrieved context
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="concept-branch">
+                                <div class="block block-success">
+                                    <div class="block-header">
+                                        <span class="block-icon">✨</span>
+                                        <span>Generation</span>
+                                    </div>
+                                    <div class="block-content">
+                                        Generate accurate, contextual responses
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>The Problem RAG Solves</h3>
+                    <p>LLMs have a knowledge cutoff date and can't access:</p>
+                    <ul>
+                        <li>Your company's internal documents</li>
+                        <li>Recent news or research</li>
+                        <li>Proprietary databases</li>
+                        <li>Real-time information</li>
+                        <li>Domain-specific knowledge not in training data</li>
+                    </ul>
+                    <p><strong>RAG fixes this</strong> by retrieving relevant information and providing it to the LLM as context.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>How RAG Works</h2>
+                
+                <!-- Visual Diagram: RAG Workflow -->
+                <div class="diagram-container">
+                    <h3 class="diagram-title">🔄 Complete RAG Workflow</h3>
+                    <p class="diagram-description">Step-by-step process from user query to final response</p>
+                    
+                    <div class="flow-vertical">
+                        <div class="block block-primary">
+                            <div class="block-header">
+                                <span class="block-icon">👤</span>
+                                <span>1. User Query</span>
+                            </div>
+                            <div class="block-content">
+                                User asks: "What are the benefits of RAG?"
+                            </div>
+                        </div>
+                        
+                        <div class="arrow arrow-down arrow-animated"></div>
+                        
+                        <div class="block block-info">
+                            <div class="block-header">
+                                <span class="block-icon">🔤</span>
+                                <span>2. Query Embedding</span>
+                            </div>
+                            <div class="block-content">
+                                Convert query to vector representation
+                            </div>
+                        </div>
+                        
+                        <div class="arrow arrow-down arrow-animated"></div>
+                        
+                        <div class="block block-warning">
+                            <div class="block-header">
+                                <span class="block-icon">🗄️</span>
+                                <span>3. Vector Search</span>
+                            </div>
+                            <div class="block-content">
+                                Find similar documents using cosine similarity
+                            </div>
+                        </div>
+                        
+                        <div class="arrow arrow-down arrow-animated"></div>
+                        
+                        <div class="block block-secondary">
+                            <div class="block-header">
+                                <span class="block-icon">📄</span>
+                                <span>4. Context Retrieval</span>
+                            </div>
+                            <div class="block-content">
+                                Extract relevant text chunks
+                            </div>
+                        </div>
+                        
+                        <div class="arrow arrow-down arrow-animated"></div>
+                        
+                        <div class="block block-info">
+                            <div class="block-header">
+                                <span class="block-icon">📝</span>
+                                <span>5. Prompt Construction</span>
+                            </div>
+                            <div class="block-content">
+                                Combine query + retrieved context
+                            </div>
+                        </div>
+                        
+                        <div class="arrow arrow-down arrow-animated"></div>
+                        
+                        <div class="block block-success">
+                            <div class="block-header">
+                                <span class="block-icon">🤖</span>
+                                <span>6. LLM Generation</span>
+                            </div>
+                            <div class="block-content">
+                                Generate response with context
+                            </div>
+                        </div>
+                        
+                        <div class="arrow arrow-down arrow-animated"></div>
+                        
+                        <div class="block block-primary">
+                            <div class="block-header">
+                                <span class="block-icon">✅</span>
+                                <span>7. Final Response</span>
+                            </div>
+                            <div class="block-content">
+                                Accurate answer with citations
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>The RAG Pipeline</h3>
+                    <ol>
+                        <li><strong>User Query:</strong> User asks a question</li>
+                        <li><strong>Query Processing:</strong> Convert query into searchable format (embeddings)</li>
+                        <li><strong>Retrieval:</strong> Search knowledge base for relevant documents/chunks</li>
+                        <li><strong>Context Assembly:</strong> Gather top relevant results</li>
+                        <li><strong>Augmented Prompt:</strong> Combine query + retrieved context</li>
+                        <li><strong>Generation:</strong> LLM generates response using both its knowledge and retrieved context</li>
+                        <li><strong>Response:</strong> User receives accurate, cited answer</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Key Components</h2>
+                
+                <!-- Visual Diagram: Key Components -->
+                <div class="diagram-container">
+                    <h3 class="diagram-title">🔧 RAG System Components</h3>
+                    <div class="flow-grid">
+                        <div class="block block-primary">
+                            <div class="block-header">
+                                <span class="block-icon">📚</span>
+                                <span>Knowledge Base</span>
+                            </div>
+                            <div class="block-content">
+                                Documents, PDFs, web pages, databases
+                            </div>
+                        </div>
+                        
+                        <div class="block block-info">
+                            <div class="block-header">
+                                <span class="block-icon">🔤</span>
+                                <span>Embedding Model</span>
+                            </div>
+                            <div class="block-content">
+                                OpenAI Ada, Sentence-BERT, Cohere
+                            </div>
+                        </div>
+                        
+                        <div class="block block-warning">
+                            <div class="block-header">
+                                <span class="block-icon">🗄️</span>
+                                <span>Vector Database</span>
+                            </div>
+                            <div class="block-content">
+                                Pinecone, Weaviate, Chroma, FAISS
+                            </div>
+                        </div>
+                        
+                        <div class="block block-success">
+                            <div class="block-header">
+                                <span class="block-icon">🤖</span>
+                                <span>LLM</span>
+                            </div>
+                            <div class="block-content">
+                                GPT-4, Claude, Llama, Gemini
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>📚 Document Store</h3>
+                        <p>Repository of your knowledge base - PDFs, documents, web pages, databases, or any text source you want the AI to access.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔢 Embeddings</h3>
+                        <p>Mathematical representations of text that capture semantic meaning. Similar concepts have similar embeddings, enabling semantic search.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🗄️ Vector Database</h3>
+                        <p>Specialized database for storing and searching embeddings efficiently. Examples: Pinecone, Weaviate, Chroma, FAISS.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔍 Retriever</h3>
+                        <p>System that searches the vector database to find the most relevant documents for a given query.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🤖 Generator (LLM)</h3>
+                        <p>The language model that takes the query and retrieved context to generate the final response.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>📊 Reranker (Optional)</h3>
+                        <p>Additional model that reorders retrieved results by relevance before sending to the LLM.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>What You Can Do With RAG</h2>
+                
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>📚 Document Q&A</h3>
+                        <p><strong>What it does:</strong> Ask questions about your documents and get accurate, cited answers.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Research paper analysis</li>
+                            <li>Legal document review</li>
+                            <li>Technical documentation search</li>
+                            <li>Contract analysis</li>
+                            <li>Medical literature review</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔍 Knowledge Management</h3>
+                        <p><strong>What it does:</strong> Build intelligent search systems that understand natural language queries.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Corporate knowledge bases</li>
+                            <li>Wiki and documentation search</li>
+                            <li>Customer support knowledge bases</li>
+                            <li>Academic research databases</li>
+                            <li>Product information systems</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🏢 Enterprise AI Assistants</h3>
+                        <p><strong>What it does:</strong> Create AI assistants with access to company-specific information.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>HR policy assistants</li>
+                            <li>IT helpdesk automation</li>
+                            <li>Sales enablement tools</li>
+                            <li>Onboarding assistants</li>
+                            <li>Compliance advisors</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>📰 News & Research</h3>
+                        <p><strong>What it does:</strong> Stay current by retrieving and synthesizing information from news and research sources.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Market intelligence</li>
+                            <li>Competitive analysis</li>
+                            <li>Research summaries</li>
+                            <li>News aggregation</li>
+                            <li>Trend analysis</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>RAG vs. Fine-Tuning</h2>
+                
+                <!-- Visual Diagram: Comparison -->
+                <div class="diagram-container">
+                    <h3 class="diagram-title">⚖️ RAG vs Traditional LLM</h3>
+                    <div class="comparison-container">
+                        <div class="comparison-block">
+                            <div class="comparison-header" style="color: #f59e0b;">Traditional LLM</div>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding: 0.5rem 0; color: #6b7280;">⚠️ Limited to training data</li>
+                                <li style="padding: 0.5rem 0; color: #6b7280;">⚠️ Can hallucinate facts</li>
+                                <li style="padding: 0.5rem 0; color: #6b7280;">⚠️ No source citations</li>
+                                <li style="padding: 0.5rem 0; color: #6b7280;">⚠️ Outdated information</li>
+                                <li style="padding: 0.5rem 0; color: #6b7280;">⚠️ Generic responses</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="comparison-block">
+                            <div class="comparison-header" style="color: #10b981;">RAG System</div>
+                            <ul class="comparison-list">
+                                <li>✅ Access to current data</li>
+                                <li>✅ Factually grounded</li>
+                                <li>✅ Provides sources</li>
+                                <li>✅ Always up-to-date</li>
+                                <li>✅ Domain-specific</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <div class="comparison-item">
+                        <h4>RAG</h4>
+                        <p><strong>Pros:</strong></p>
+                        <ul>
+                            <li>✓ Easy to update knowledge</li>
+                            <li>✓ No retraining needed</li>
+                            <li>✓ Can cite sources</li>
+                            <li>✓ Lower cost</li>
+                            <li>✓ Works with any LLM</li>
+                        </ul>
+                        <p><strong>Best for:</strong> Dynamic knowledge, citations needed, frequent updates</p>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>Fine-Tuning</h4>
+                        <p><strong>Pros:</strong></p>
+                        <ul>
+                            <li>✓ Better task performance</li>
+                            <li>✓ Faster inference</li>
+                            <li>✓ Learns style/format</li>
+                            <li>✓ No retrieval overhead</li>
+                            <li>✓ Smaller models possible</li>
+                        </ul>
+                        <p><strong>Best for:</strong> Specific tasks, style learning, static knowledge</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Hybrid Approach</h3>
+                    <p>Many production systems use <strong>both</strong>: Fine-tune for task-specific behavior and style, then use RAG for dynamic knowledge access. This combines the best of both worlds.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Building a RAG System</h2>
+
+                <!-- Visual Diagram: Implementation Steps -->
+                <div class="diagram-container">
+                    <h3 class="diagram-title">🛠️ Implementation Steps</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-title">Prepare Your Data</div>
+                                <div class="step-description">
+                                    Collect and clean your documents. Split into manageable chunks (500-1000 tokens).
+                                    <br><strong>Tools:</strong> LangChain, LlamaIndex, custom scripts
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <div class="step-title">Generate Embeddings</div>
+                                <div class="step-description">
+                                    Convert text chunks to vector embeddings using an embedding model.
+                                    <br><strong>Popular models:</strong> text-embedding-ada-002, sentence-transformers
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <div class="step-title">Store in Vector DB</div>
+                                <div class="step-description">
+                                    Index embeddings in a vector database for fast similarity search.
+                                    <br><strong>Options:</strong> Pinecone, Weaviate, Chroma, FAISS
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <div class="step-title">Implement Retrieval</div>
+                                <div class="step-description">
+                                    Create query pipeline: embed query → search vectors → retrieve top-k results.
+                                    <br><strong>Techniques:</strong> Cosine similarity, hybrid search, re-ranking
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <div class="step-title">Build Generation Pipeline</div>
+                                <div class="step-description">
+                                    Combine retrieved context with user query and send to LLM for response generation.
+                                    <br><strong>Best practices:</strong> Include citations, handle edge cases, validate outputs
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Step 1: Prepare Your Data</h3>
+                <ol>
+                    <li><strong>Collect Documents:</strong> Gather all relevant documents, PDFs, web pages, etc.</li>
+                    <li><strong>Clean & Process:</strong> Remove formatting, extract text, handle special characters</li>
+                    <li><strong>Chunk Documents:</strong> Split into smaller pieces (typically 200-1000 tokens)</li>
+                    <li><strong>Add Metadata:</strong> Include source, date, author, category for filtering</li>
+                </ol>
+
+                <h3>Step 2: Create Embeddings</h3>
+                <ol>
+                    <li><strong>Choose Embedding Model:</strong> OpenAI, Cohere, or open-source models</li>
+                    <li><strong>Generate Embeddings:</strong> Convert each chunk into a vector</li>
+                    <li><strong>Store in Vector DB:</strong> Upload embeddings with metadata</li>
+                </ol>
+
+                <h3>Step 3: Implement Retrieval</h3>
+                <ol>
+                    <li><strong>Query Processing:</strong> Convert user query to embedding</li>
+                    <li><strong>Similarity Search:</strong> Find top-k most similar chunks</li>
+                    <li><strong>Filtering:</strong> Apply metadata filters if needed</li>
+                    <li><strong>Reranking:</strong> Optionally reorder results by relevance</li>
+                </ol>
+
+                <h3>Step 4: Generate Response</h3>
+                <ol>
+                    <li><strong>Construct Prompt:</strong> Combine query + retrieved context</li>
+                    <li><strong>Call LLM:</strong> Generate response using augmented prompt</li>
+                    <li><strong>Add Citations:</strong> Include source references</li>
+                    <li><strong>Return Result:</strong> Provide answer with sources</li>
+                </ol>
+            </section>
+
+            <section class="content-section">
+                <div class="cta-box">
+                    <h2>Ready to Add Autonomy?</h2>
+                    <p>RAG gives AI access to knowledge, but what about decision-making and multi-step tasks? Learn about Agentic AI next.</p>
+                    <div class="cta-buttons">
+                        <a href="../learnings/agentic/index.html" class="cta-button primary">Next: Agentic AI →</a>
+                        <a href="../learnings/llm/index.html" class="cta-button secondary">← Back to LLMs</a>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ABCD of AI - Explaining AI in Simple Terms</p>
+            <p class="footer-note">📚 Educational Resource | 💡 Making tough AI concepts easy with basic examples</p>
+            <p class="footer-note">Built with ❤️ for learners everywhere</p>
+        </div>
+    </footer>
+
+    <script src="../js/diagrams.js"></script>
+</body>
+</html>

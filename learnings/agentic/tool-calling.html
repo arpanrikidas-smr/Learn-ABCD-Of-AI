@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about AI Tools and Function Calling - how to extend AI capabilities with external functions, APIs, and services.">
+    <meta name="keywords" content="AI Tools, Function Calling, API Integration, Tool Use, AI Capabilities">
+    <title>Tools (Function Calling) - ABCD of AI</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/style-enhanced.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1 class="logo"><a href="../../index.html"><img src="../../images/AD.png" alt="AD Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">ABCD of AI</a></h1>
+                                                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Learnings ▾</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🤖</span>
+                                <div>
+                                    <strong>Text AI (LLMs) ›</strong>
+                                    <small>Understand and generate text</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../../learnings/llm/index.html" class="submenu-item">
+                                        <span class="submenu-icon">📖</span>
+                                        <div>
+                                            <strong>What is LLM?</strong>
+                                            <small>Understanding Large Language Models</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/llm/best-practices.html" class="submenu-item">
+                                        <span class="submenu-icon">✨</span>
+                                        <div>
+                                            <strong>Best Practices</strong>
+                                            <small>How to use LLMs effectively</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/llm/problems.html" class="submenu-item">
+                                        <span class="submenu-icon">⚠️</span>
+                                        <div>
+                                            <strong>Problems & Limitations</strong>
+                                            <small>What LLMs cannot do</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="../../learnings/rag.html" class="dropdown-item">
+                                <span class="dropdown-icon">📚</span>
+                                <div>
+                                    <strong>AI With Memory (RAG)</strong>
+                                    <small>Access documents and databases</small>
+                                </div>
+                            </a>
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🎯</span>
+                                <div>
+                                    <strong>Agentic AI ›</strong>
+                                    <small>Autonomous AI that plans and acts</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../../learnings/agentic/index.html" class="submenu-item">
+                                        <span class="submenu-icon">🤖</span>
+                                        <div>
+                                            <strong>What is Agentic AI?</strong>
+                                            <small>Understanding autonomous AI agents</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/tool-calling.html" class="submenu-item">
+                                        <span class="submenu-icon">🔧</span>
+                                        <div>
+                                            <strong>Tool Calling</strong>
+                                            <small>Give AI access to functions and APIs</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/mcp.html" class="submenu-item">
+                                        <span class="submenu-icon">🔌</span>
+                                        <div>
+                                            <strong>MCP Server</strong>
+                                            <small>Universal protocol to connect tools</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/full-workflow.html" class="submenu-item">
+                                        <span class="submenu-icon">🔄</span>
+                                        <div>
+                                            <strong>Full Workflow</strong>
+                                            <small>Complete agentic AI system</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="../../news.html">News</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Tools (Function Calling)</h1>
+                <p class="hero-subtitle">Extending AI with External Functions and Services</p>
+            </div>
+        </section>
+
+        <article class="container">
+            <section class="content-section">
+                <h2>What Are AI Tools?</h2>
+                <p>Tools (also called function calling) allow AI systems to extend their capabilities by calling external functions, APIs, and services. Instead of just generating text, AI can now perform actions like searching databases, sending emails, making calculations, controlling software, and interacting with external systems.</p>
+
+                <div class="highlight-box">
+                    <h3>The Power of Tools</h3>
+                    <p><strong>Without Tools:</strong> AI can only generate text based on its training</p>
+                    <p><strong>With Tools:</strong> AI can interact with the real world - query databases, call APIs, perform calculations, send notifications, and much more</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>How Tools Work</h2>
+
+                <div class="highlight-box">
+                    <h3>The Tool Use Flow</h3>
+                    <ol>
+                        <li><strong>Tool Definition:</strong> Define available functions with descriptions and parameters</li>
+                        <li><strong>User Request:</strong> User asks AI to perform a task</li>
+                        <li><strong>AI Decision:</strong> LLM decides which tool(s) to use based on the task</li>
+                        <li><strong>Function Call:</strong> AI generates structured call with appropriate parameters</li>
+                        <li><strong>Execution:</strong> System executes the function and returns results</li>
+                        <li><strong>Integration:</strong> AI incorporates results into response or next action</li>
+                        <li><strong>Response:</strong> User receives final answer or confirmation</li>
+                    </ol>
+                </div>
+
+                <h3>Example Tool Definition</h3>
+                <pre style="background: #f5f5f5; padding: 1rem; border-radius: 4px; overflow-x: auto;">
+{
+  "name": "get_weather",
+  "description": "Get current weather for a location",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "location": {
+        "type": "string",
+        "description": "City name or coordinates"
+      },
+      "units": {
+        "type": "string",
+        "enum": ["celsius", "fahrenheit"],
+        "description": "Temperature units"
+      }
+    },
+    "required": ["location"]
+  }
+}</pre>
+
+                <h3>Example Tool Use</h3>
+                <pre style="background: #f5f5f5; padding: 1rem; border-radius: 4px; overflow-x: auto;">
+User: "What's the weather in Tokyo?"
+
+AI Decision: Use get_weather tool
+Function Call: get_weather(location="Tokyo", units="celsius")
+Result: {"temp": 22, "condition": "sunny", "humidity": 65}
+
+AI Response: "The weather in Tokyo is sunny with a temperature 
+of 22°C and 65% humidity."</pre>
+            </section>
+
+            <section class="content-section">
+                <h2>What You Can Do With Tools</h2>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>🗄️ Database Operations</h3>
+                        <p><strong>What it does:</strong> Query, insert, update, and manage database records through natural language.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Customer data lookup</li>
+                            <li>Inventory management</li>
+                            <li>Order processing</li>
+                            <li>Analytics queries</li>
+                            <li>Data validation</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🌐 Web Interactions</h3>
+                        <p><strong>What it does:</strong> Search web, scrape websites, call REST APIs, fetch real-time data.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Web search and research</li>
+                            <li>Price monitoring</li>
+                            <li>News aggregation</li>
+                            <li>API integration</li>
+                            <li>Data collection</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>📧 Communication</h3>
+                        <p><strong>What it does:</strong> Send emails, post to social media, create calendar events, send notifications.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Email automation</li>
+                            <li>Meeting scheduling</li>
+                            <li>Social media posting</li>
+                            <li>SMS notifications</li>
+                            <li>Slack/Teams messages</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🧮 Calculations & Processing</h3>
+                        <p><strong>What it does:</strong> Perform precise calculations, data transformations, image processing.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Mathematical computations</li>
+                            <li>Financial calculations</li>
+                            <li>Data analysis</li>
+                            <li>Image manipulation</li>
+                            <li>Format conversions</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>📁 File Operations</h3>
+                        <p><strong>What it does:</strong> Read, write, modify files, generate documents, manage file systems.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Document generation</li>
+                            <li>File management</li>
+                            <li>Report creation</li>
+                            <li>Data export/import</li>
+                            <li>Backup operations</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔗 System Integration</h3>
+                        <p><strong>What it does:</strong> Connect with CRM, payment processors, analytics platforms, business software.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Salesforce integration</li>
+                            <li>Payment processing</li>
+                            <li>Analytics tracking</li>
+                            <li>ERP systems</li>
+                            <li>Workflow automation</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Building Tools</h2>
+
+                <h3>Tool Design Principles</h3>
+                <ul>
+                    <li><strong>Clear Purpose:</strong> Each tool should do one thing well</li>
+                    <li><strong>Good Descriptions:</strong> Help AI understand when to use the tool</li>
+                    <li><strong>Typed Parameters:</strong> Define parameter types and constraints</li>
+                    <li><strong>Error Handling:</strong> Return clear error messages</li>
+                    <li><strong>Idempotency:</strong> Safe to call multiple times when possible</li>
+                </ul>
+
+                <h3>Example: Weather Tool Implementation</h3>
+                <pre style="background: #f5f5f5; padding: 1rem; border-radius: 4px; overflow-x: auto;">
+def get_weather(location: str, units: str = "celsius") -> dict:
+    """
+    Get current weather for a location.
+    
+    Args:
+        location: City name or coordinates
+        units: Temperature units (celsius or fahrenheit)
+    
+    Returns:
+        Dictionary with temperature, condition, and humidity
+    """
+    try:
+        # Call weather API
+        response = weather_api.get_current(location, units)
+        return {
+            "temperature": response.temp,
+            "condition": response.condition,
+            "humidity": response.humidity,
+            "location": location
+        }
+    except Exception as e:
+        return {"error": f"Failed to get weather: {str(e)}"}</pre>
+
+                <h3>Tool Categories</h3>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>Read-Only Tools</h3>
+                        <p>Safe tools that only retrieve information without making changes.</p>
+                        <p><strong>Examples:</strong> Search, get_weather, read_file, query_database</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Write Tools</h3>
+                        <p>Tools that modify data or state. Require careful permission management.</p>
+                        <p><strong>Examples:</strong> send_email, update_database, delete_file, post_social</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Computational Tools</h3>
+                        <p>Tools that perform calculations or transformations.</p>
+                        <p><strong>Examples:</strong> calculate, convert_units, analyze_data, generate_chart</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Integration Tools</h3>
+                        <p>Tools that connect to external services and APIs.</p>
+                        <p><strong>Examples:</strong> stripe_payment, salesforce_query, slack_message</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Multi-Tool Workflows</h2>
+
+                <p>AI can chain multiple tools together to accomplish complex tasks:</p>
+
+                <div class="highlight-box">
+                    <h3>Example: "Send me an email with today's weather forecast"</h3>
+                    <ol>
+                        <li><strong>Tool 1:</strong> get_current_location() → "San Francisco"</li>
+                        <li><strong>Tool 2:</strong> get_weather("San Francisco") → Weather data</li>
+                        <li><strong>Tool 3:</strong> get_user_email() → "user@example.com"</li>
+                        <li><strong>Tool 4:</strong> send_email(to="user@example.com", subject="Weather", body="...")</li>
+                        <li><strong>Response:</strong> "I've sent you an email with today's weather forecast for San Francisco."</li>
+                    </ol>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Example: "Analyze sales data and create a report"</h3>
+                    <ol>
+                        <li><strong>Tool 1:</strong> query_database("SELECT * FROM sales WHERE date >= '2024-01-01'")</li>
+                        <li><strong>Tool 2:</strong> analyze_data(sales_data) → Statistics and insights</li>
+                        <li><strong>Tool 3:</strong> generate_chart(data, type="bar") → Chart image</li>
+                        <li><strong>Tool 4:</strong> create_document(content, charts) → PDF report</li>
+                        <li><strong>Tool 5:</strong> save_file("sales_report.pdf")</li>
+                        <li><strong>Response:</strong> "I've created a sales report with analysis and charts, saved as sales_report.pdf"</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Popular Tool Frameworks</h2>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>OpenAI Function Calling</h3>
+                        <p>Native function calling support in OpenAI's API. Define tools as JSON schemas.</p>
+                        <p><strong>Best for:</strong> OpenAI models, standard use cases</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>LangChain Tools</h3>
+                        <p>Extensive library of pre-built tools and easy custom tool creation.</p>
+                        <p><strong>Best for:</strong> Quick prototyping, many integrations</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Anthropic Tool Use</h3>
+                        <p>Claude's tool use capabilities with strong reasoning about when to use tools.</p>
+                        <p><strong>Best for:</strong> Complex tool selection, safety</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Google Function Calling</h3>
+                        <p>Gemini's function calling with multimodal capabilities.</p>
+                        <p><strong>Best for:</strong> Google ecosystem, multimodal tasks</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>LlamaIndex Tools</h3>
+                        <p>Tools integrated with data connectors and query engines.</p>
+                        <p><strong>Best for:</strong> Data-heavy applications</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Semantic Kernel</h3>
+                        <p>Microsoft's approach to plugins and skills for LLMs.</p>
+                        <p><strong>Best for:</strong> Enterprise, .NET applications</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Best Practices</h2>
+
+                <h3>Tool Design</h3>
+                <ul>
+                    <li>Write clear, descriptive tool names and descriptions</li>
+                    <li>Use specific parameter names that indicate purpose</li>
+                    <li>Provide examples in descriptions when helpful</li>
+                    <li>Keep tools focused on single responsibilities</li>
+                    <li>Return structured, consistent data formats</li>
+                </ul>
+
+                <h3>Security & Safety</h3>
+                <ul>
+                    <li>Implement authentication and authorization</li>
+                    <li>Validate all inputs before execution</li>
+                    <li>Use rate limiting to prevent abuse</li>
+                    <li>Log all tool calls for audit trails</li>
+                    <li>Require confirmation for destructive operations</li>
+                    <li>Implement sandboxing for code execution</li>
+                </ul>
+
+                <h3>Error Handling</h3>
+                <ul>
+                    <li>Return clear, actionable error messages</li>
+                    <li>Include error codes for programmatic handling</li>
+                    <li>Provide suggestions for fixing errors</li>
+                    <li>Implement retry logic for transient failures</li>
+                    <li>Gracefully handle missing or invalid parameters</li>
+                </ul>
+
+                <h3>Performance</h3>
+                <ul>
+                    <li>Cache results when appropriate</li>
+                    <li>Implement timeouts for long-running operations</li>
+                    <li>Use async execution for independent tools</li>
+                    <li>Batch operations when possible</li>
+                    <li>Monitor tool execution times</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2>Common Tool Patterns</h2>
+
+                <h3>1. Search Tools</h3>
+                <p>Tools that find information from various sources:</p>
+                <ul>
+                    <li>Web search (Google, Bing, DuckDuckGo)</li>
+                    <li>Database search</li>
+                    <li>Document search</li>
+                    <li>Code search</li>
+                </ul>
+
+                <h3>2. CRUD Tools</h3>
+                <p>Create, Read, Update, Delete operations:</p>
+                <ul>
+                    <li>Database CRUD</li>
+                    <li>File CRUD</li>
+                    <li>API resource management</li>
+                    <li>User management</li>
+                </ul>
+
+                <h3>3. Transformation Tools</h3>
+                <p>Tools that convert or process data:</p>
+                <ul>
+                    <li>Format conversion (JSON, CSV, XML)</li>
+                    <li>Unit conversion</li>
+                    <li>Data cleaning</li>
+                    <li>Text processing</li>
+                </ul>
+
+                <h3>4. Notification Tools</h3>
+                <p>Tools that send information to users:</p>
+                <ul>
+                    <li>Email sending</li>
+                    <li>SMS/push notifications</li>
+                    <li>Slack/Teams messages</li>
+                    <li>Webhook triggers</li>
+                </ul>
+
+                <h3>5. Analysis Tools</h3>
+                <p>Tools that process and analyze data:</p>
+                <ul>
+                    <li>Statistical analysis</li>
+                    <li>Sentiment analysis</li>
+                    <li>Image analysis</li>
+                    <li>Trend detection</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2>Challenges & Limitations</h2>
+
+                <div class="myth-fact">
+                    <div class="myth">
+                        <h3>⚠️ Tool Selection</h3>
+                        <p>AI may choose wrong tool or use tools incorrectly, especially with many options.</p>
+                        <p><strong>Impact:</strong> Incorrect results or failed operations.</p>
+                    </div>
+                    <div class="fact">
+                        <h3>✓ Solutions</h3>
+                        <p>Write clear descriptions, limit tool count, use examples, implement validation, provide feedback.</p>
+                    </div>
+                </div>
+
+                <div class="myth-fact">
+                    <div class="myth">
+                        <h3>⚠️ Parameter Errors</h3>
+                        <p>AI may provide invalid parameters or miss required fields.</p>
+                        <p><strong>Impact:</strong> Tool execution failures.</p>
+                    </div>
+                    <div class="fact">
+                        <h3>✓ Solutions</h3>
+                        <p>Strong type definitions, validation, clear error messages, parameter examples in descriptions.</p>
+                    </div>
+                </div>
+
+                <div class="myth-fact">
+                    <div class="myth">
+                        <h3>⚠️ Security Risks</h3>
+                        <p>Tools can perform dangerous operations if not properly secured.</p>
+                        <p><strong>Impact:</strong> Data breaches, unauthorized actions, system damage.</p>
+                    </div>
+                    <div class="fact">
+                        <h3>✓ Solutions</h3>
+                        <p>Authentication, authorization, input validation, rate limiting, audit logging, confirmation for destructive ops.</p>
+                    </div>
+                </div>
+
+                <div class="myth-fact">
+                    <div class="myth">
+                        <h3>⚠️ Latency</h3>
+                        <p>Tool calls add latency, especially for external APIs or slow operations.</p>
+                        <p><strong>Impact:</strong> Slower response times.</p>
+                    </div>
+                    <div class="fact">
+                        <h3>✓ Solutions</h3>
+                        <p>Caching, async execution, parallel tool calls, timeout limits, faster alternatives.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>The Challenge: Tool Standardization</h2>
+
+                <p>As AI applications grew, each system implemented tools differently:</p>
+
+                <div class="comparison-box">
+                    <div class="comparison-item">
+                        <h4>Problems</h4>
+                        <ul>
+                            <li>✗ Custom integration for each tool</li>
+                            <li>✗ Vendor lock-in</li>
+                            <li>✗ Difficult to share tools</li>
+                            <li>✗ Inconsistent implementations</li>
+                            <li>✗ Duplication of effort</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>Need for Standards</h4>
+                        <ul>
+                            <li>✓ Universal tool protocol</li>
+                            <li>✓ Tool portability</li>
+                            <li>✓ Easy sharing and reuse</li>
+                            <li>✓ Consistent experience</li>
+                            <li>✓ Community ecosystem</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Enter MCP (Model Context Protocol)</h3>
+                    <p>The Model Context Protocol was created to solve these problems by providing a standardized way for AI systems to connect with tools, data sources, and services. Learn more about MCP next!</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="cta-box">
+                    <h2>Ready for Standardization?</h2>
+                    <p>Tools are powerful, but managing them across different AI systems is complex. Learn how MCP provides a universal standard.</p>
+                    <div class="cta-buttons">
+                        <a href="../../learnings/agentic/mcp.html" class="cta-button primary">Next: MCP →</a>
+                        <a href="../../learnings/agentic/index.html" class="cta-button secondary">← Back to Agentic AI</a>
+                    </div>
+                </div>
+            </section></article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AI Applications Blog. Exploring what's possible with AI technology.</p>
+            <p class="footer-note">This blog is hosted on GitHub Pages. <a href="https://github.com" target="_blank">Learn more about GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>

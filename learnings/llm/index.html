@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn what you can do with Large Language Models (LLMs) - content creation, conversational AI, code generation, and more.">
+    <meta name="keywords" content="LLM, Large Language Models, AI, GPT, Content Creation, Conversational AI">
+    <title>Large Language Models (LLMs) - ABCD of AI</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/style-enhanced.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1 class="logo"><a href="../../index.html"><img src="../../images/AD.png" alt="AD Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">ABCD of AI</a></h1>
+                                                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Learnings ▾</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🤖</span>
+                                <div>
+                                    <strong>Text AI (LLMs) ›</strong>
+                                    <small>Understand and generate text</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../../learnings/llm/index.html" class="submenu-item">
+                                        <span class="submenu-icon">📖</span>
+                                        <div>
+                                            <strong>What is LLM?</strong>
+                                            <small>Understanding Large Language Models</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/llm/best-practices.html" class="submenu-item">
+                                        <span class="submenu-icon">✨</span>
+                                        <div>
+                                            <strong>Best Practices</strong>
+                                            <small>How to use LLMs effectively</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/llm/problems.html" class="submenu-item">
+                                        <span class="submenu-icon">⚠️</span>
+                                        <div>
+                                            <strong>Problems & Limitations</strong>
+                                            <small>What LLMs cannot do</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="../../learnings/rag.html" class="dropdown-item">
+                                <span class="dropdown-icon">📚</span>
+                                <div>
+                                    <strong>AI With Memory (RAG)</strong>
+                                    <small>Access documents and databases</small>
+                                </div>
+                            </a>
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🎯</span>
+                                <div>
+                                    <strong>Agentic AI ›</strong>
+                                    <small>Autonomous AI that plans and acts</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../../learnings/agentic/index.html" class="submenu-item">
+                                        <span class="submenu-icon">🤖</span>
+                                        <div>
+                                            <strong>What is Agentic AI?</strong>
+                                            <small>Understanding autonomous AI agents</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/tool-calling.html" class="submenu-item">
+                                        <span class="submenu-icon">🔧</span>
+                                        <div>
+                                            <strong>Tool Calling</strong>
+                                            <small>Give AI access to functions and APIs</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/mcp.html" class="submenu-item">
+                                        <span class="submenu-icon">🔌</span>
+                                        <div>
+                                            <strong>MCP Server</strong>
+                                            <small>Universal protocol to connect tools</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/full-workflow.html" class="submenu-item">
+                                        <span class="submenu-icon">🔄</span>
+                                        <div>
+                                            <strong>Full Workflow</strong>
+                                            <small>Complete agentic AI system</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="../../news.html">News</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Large Language Models (LLMs)</h1>
+                <p class="hero-subtitle">The Foundation of Modern AI Applications</p>
+            </div>
+        </section>
+
+        <article class="container">
+            <section class="content-section">
+                <h2>What Are LLMs?</h2>
+                <p>Large Language Models are AI systems trained on vast amounts of text data to understand and generate human-like text. They form the foundation of modern AI applications, capable of understanding context, generating coherent responses, and performing a wide variety of language-based tasks.</p>
+
+                <div class="highlight-box">
+                    <h3>Key Characteristics</h3>
+                    <ul>
+                        <li><strong>Massive Scale:</strong> Trained on billions of parameters and terabytes of text data</li>
+                        <li><strong>Context Understanding:</strong> Can process context within a single request (up to token limit)</li>
+                        <li><strong>Versatility:</strong> One model can perform many different tasks</li>
+                        <li><strong>Few-Shot Learning:</strong> Can learn new tasks from just a few examples in the prompt</li>
+                        <li><strong>Natural Language:</strong> Understands and generates human-like text</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>What You Can Do With LLMs</h2>
+                
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>📝 Content Creation</h3>
+                        <p><strong>What it does:</strong> Generate articles, blog posts, marketing copy, product descriptions, and creative writing.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Blog post drafting and ideation</li>
+                            <li>Social media content generation</li>
+                            <li>Email templates and newsletters</li>
+                            <li>Product descriptions for e-commerce</li>
+                            <li>Creative storytelling and fiction</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>💬 Conversational AI</h3>
+                        <p><strong>What it does:</strong> Build chatbots and virtual assistants that understand context and provide helpful responses.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Customer support chatbots</li>
+                            <li>Virtual assistants for scheduling</li>
+                            <li>FAQ automation</li>
+                            <li>Interactive voice response systems</li>
+                            <li>Personal AI companions</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔄 Text Transformation</h3>
+                        <p><strong>What it does:</strong> Summarize, translate, rewrite, or extract information from text.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Document summarization</li>
+                            <li>Language translation</li>
+                            <li>Text simplification for different audiences</li>
+                            <li>Tone adjustment (formal to casual)</li>
+                            <li>Key information extraction</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>💻 Code Generation</h3>
+                        <p><strong>What it does:</strong> Write, debug, and explain code in multiple programming languages.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Code completion and suggestions</li>
+                            <li>Bug detection and fixing</li>
+                            <li>Code documentation generation</li>
+                            <li>Algorithm explanation</li>
+                            <li>Test case generation</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🎓 Education & Tutoring</h3>
+                        <p><strong>What it does:</strong> Create personalized learning experiences and explain complex concepts.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Personalized tutoring</li>
+                            <li>Practice question generation</li>
+                            <li>Concept explanation at different levels</li>
+                            <li>Study guide creation</li>
+                            <li>Instant feedback on assignments</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>📊 Data Analysis</h3>
+                        <p><strong>What it does:</strong> Analyze text data, identify patterns, and extract insights.</p>
+                        <p><strong>Use cases:</strong></p>
+                        <ul>
+                            <li>Sentiment analysis of reviews</li>
+                            <li>Topic modeling and categorization</li>
+                            <li>Entity extraction from documents</li>
+                            <li>Trend identification in text data</li>
+                            <li>Survey response analysis</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>How LLMs Work</h2>
+                <p>Understanding the basics of how LLMs function helps you use them more effectively:</p>
+
+                <h3>Training Process</h3>
+                <ol>
+                    <li><strong>Data Collection:</strong> Gather massive amounts of text from books, websites, articles, and more</li>
+                    <li><strong>Tokenization:</strong> Break text into smaller units (tokens) that the model can process</li>
+                    <li><strong>Pattern Learning:</strong> The model learns statistical patterns in how words and concepts relate</li>
+                    <li><strong>Fine-tuning:</strong> Additional training on specific tasks or domains for better performance</li>
+                </ol>
+
+                <h3>Generation Process</h3>
+                <ol>
+                    <li><strong>Input Processing:</strong> Your prompt is converted into tokens</li>
+                    <li><strong>Context Analysis:</strong> The model analyzes the context and meaning</li>
+                    <li><strong>Prediction:</strong> Predicts the most likely next tokens based on patterns</li>
+                    <li><strong>Output Generation:</strong> Continues generating tokens until completion</li>
+                </ol>
+
+                <div class="highlight-box">
+                    <h3>Important Concept: Tokens</h3>
+                    <p>LLMs process text as "tokens" - roughly equivalent to words or word pieces. Understanding tokens helps you:</p>
+                    <ul>
+                        <li>Estimate costs (many APIs charge per token)</li>
+                        <li>Stay within context limits (models have maximum token counts)</li>
+                        <li>Optimize prompts for efficiency</li>
+                    </ul>
+                    <p><strong>Example:</strong> "Hello, world!" = approximately 4 tokens</p>
+                </div>
+            </section>
+
+
+            <section class="content-section">
+                <div class="cta-box">
+                    <h2>Learn More About LLMs</h2>
+                    <p>Now that you understand what LLMs are, explore how to use them effectively and their limitations.</p>
+                    <div class="cta-buttons">
+                        <a href="../../learnings/llm/best-practices.html" class="cta-button primary">Best Practices →</a>
+                        <a href="../../learnings/llm/problems.html" class="cta-button secondary">Problems & Limitations →</a>
+                    </div>
+                </div>
+            </section></article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AI Applications Blog. Exploring what's possible with AI technology.</p>
+            <p class="footer-note">This blog is hosted on GitHub Pages. <a href="https://github.com" target="_blank">Learn more about GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>

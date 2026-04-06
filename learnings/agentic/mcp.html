@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about MCP (Model Context Protocol) - the universal standard for connecting AI systems with tools, data sources, and services.">
+    <meta name="keywords" content="MCP, Model Context Protocol, AI Standards, Tool Integration, AI Interoperability">
+    <title>MCP (Model Context Protocol) - ABCD of AI</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1 class="logo"><a href="../../index.html"><img src="../../images/AD.png" alt="AD Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">ABCD of AI</a></h1>
+                                                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Learnings ▾</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🤖</span>
+                                <div>
+                                    <strong>Text AI (LLMs) ›</strong>
+                                    <small>Understand and generate text</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../../learnings/llm/index.html" class="submenu-item">
+                                        <span class="submenu-icon">📖</span>
+                                        <div>
+                                            <strong>What is LLM?</strong>
+                                            <small>Understanding Large Language Models</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/llm/best-practices.html" class="submenu-item">
+                                        <span class="submenu-icon">✨</span>
+                                        <div>
+                                            <strong>Best Practices</strong>
+                                            <small>How to use LLMs effectively</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/llm/problems.html" class="submenu-item">
+                                        <span class="submenu-icon">⚠️</span>
+                                        <div>
+                                            <strong>Problems & Limitations</strong>
+                                            <small>What LLMs cannot do</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="../../learnings/rag.html" class="dropdown-item">
+                                <span class="dropdown-icon">📚</span>
+                                <div>
+                                    <strong>AI With Memory (RAG)</strong>
+                                    <small>Access documents and databases</small>
+                                </div>
+                            </a>
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🎯</span>
+                                <div>
+                                    <strong>Agentic AI ›</strong>
+                                    <small>Autonomous AI that plans and acts</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../../learnings/agentic/index.html" class="submenu-item">
+                                        <span class="submenu-icon">🤖</span>
+                                        <div>
+                                            <strong>What is Agentic AI?</strong>
+                                            <small>Understanding autonomous AI agents</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/tool-calling.html" class="submenu-item">
+                                        <span class="submenu-icon">🔧</span>
+                                        <div>
+                                            <strong>Tool Calling</strong>
+                                            <small>Give AI access to functions and APIs</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/mcp.html" class="submenu-item">
+                                        <span class="submenu-icon">🔌</span>
+                                        <div>
+                                            <strong>MCP Server</strong>
+                                            <small>Universal protocol to connect tools</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/full-workflow.html" class="submenu-item">
+                                        <span class="submenu-icon">🔄</span>
+                                        <div>
+                                            <strong>Full Workflow</strong>
+                                            <small>Complete agentic AI system</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="../../news.html">News</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">MCP (Model Context Protocol)</h1>
+                <p class="hero-subtitle">The Universal Standard for AI Tool Integration</p>
+            </div>
+        </section>
+
+        <article class="container">
+            <section class="content-section">
+                <h2>What Is MCP?</h2>
+                <p>The Model Context Protocol (MCP) is an open standard that provides a unified way for AI systems to connect with external tools, data sources, and services. Think of it as USB for AI - a universal adapter that allows any AI model to work with any tool or data source through a standardized interface.</p>
+
+                <div class="highlight-box">
+                    <h3>The Problem MCP Solves</h3>
+                    <p>Before MCP, every AI application had to implement custom integrations for each tool:</p>
+                    <ul>
+                        <li>Custom code for each tool/service</li>
+                        <li>Vendor lock-in to specific platforms</li>
+                        <li>Difficult to share tools between applications</li>
+                        <li>Duplication of effort across projects</li>
+                        <li>Inconsistent tool implementations</li>
+                    </ul>
+                    <p><strong>MCP provides:</strong> One standard protocol that works everywhere</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>How MCP Works</h2>
+
+                <div class="highlight-box">
+                    <h3>MCP Architecture</h3>
+                    <p>MCP uses a client-server model:</p>
+                    <ol>
+                        <li><strong>MCP Servers:</strong> Provide tools, resources, and prompts</li>
+                        <li><strong>MCP Clients:</strong> AI applications that connect to servers</li>
+                        <li><strong>Standard Protocol:</strong> JSON-RPC based communication</li>
+                        <li><strong>Transport:</strong> stdio, HTTP/SSE, or WebSocket</li>
+                    </ol>
+                </div>
+
+                <h3>MCP Components</h3>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>🔧 Tools</h3>
+                        <p>Functions that AI can call to perform actions - search, calculate, send emails, query databases, etc.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>📚 Resources</h3>
+                        <p>Data sources AI can access - files, databases, APIs, documents, real-time feeds.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>💬 Prompts</h3>
+                        <p>Pre-defined templates for common tasks that can be invoked by users or AI.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔌 Servers</h3>
+                        <p>Programs that expose tools, resources, and prompts through the MCP protocol.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🖥️ Clients</h3>
+                        <p>AI applications (like Claude Desktop, IDEs, custom apps) that connect to MCP servers.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔄 Transport</h3>
+                        <p>Communication method between client and server - stdio, HTTP, or WebSocket.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>What You Can Do With MCP</h2>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>🔌 Universal Integration</h3>
+                        <p><strong>What it does:</strong> Connect any AI application to any MCP-compatible tool without custom code.</p>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Build once, use everywhere</li>
+                            <li>No vendor lock-in</li>
+                            <li>Easy tool switching</li>
+                            <li>Consistent experience</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🏗️ Build Tool Ecosystems</h3>
+                        <p><strong>What it does:</strong> Create libraries of reusable tools that work across different AI platforms.</p>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Share tools with community</li>
+                            <li>Discover existing tools</li>
+                            <li>Compose complex workflows</li>
+                            <li>Reduce development time</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔄 Easy Tool Switching</h3>
+                        <p><strong>What it does:</strong> Switch between different implementations without changing your application.</p>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Compare tool performance</li>
+                            <li>A/B test implementations</li>
+                            <li>Failover to alternatives</li>
+                            <li>Optimize costs</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🌍 Community Tools</h3>
+                        <p><strong>What it does:</strong> Access growing ecosystem of MCP servers created by the community.</p>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Pre-built integrations</li>
+                            <li>Open source tools</li>
+                            <li>Community support</li>
+                            <li>Rapid prototyping</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>🔒 Secure Access</h3>
+                        <p><strong>What it does:</strong> Standardized authentication and authorization mechanisms.</p>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Consistent security model</li>
+                            <li>Fine-grained permissions</li>
+                            <li>Audit trails</li>
+                            <li>Compliance support</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>📊 Context Management</h3>
+                        <p><strong>What it does:</strong> Efficiently manage and share context between AI and tools.</p>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>Optimized data transfer</li>
+                            <li>Stateful interactions</li>
+                            <li>Session management</li>
+                            <li>Resource caching</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>MCP vs. Traditional Integration</h2>
+
+                <div class="comparison-box">
+                    <div class="comparison-item">
+                        <h4>Before MCP</h4>
+                        <ul>
+                            <li>✗ Custom integration per tool</li>
+                            <li>✗ Vendor-specific APIs</li>
+                            <li>✗ Difficult to share</li>
+                            <li>✗ Inconsistent patterns</li>
+                            <li>✗ High maintenance</li>
+                            <li>✗ Limited portability</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>With MCP</h4>
+                        <ul>
+                            <li>✓ Standard protocol</li>
+                            <li>✓ Universal compatibility</li>
+                            <li>✓ Easy sharing</li>
+                            <li>✓ Consistent patterns</li>
+                            <li>✓ Low maintenance</li>
+                            <li>✓ Full portability</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Building MCP Servers</h2>
+
+                <h3>Simple MCP Server Example</h3>
+                <pre style="background: #f5f5f5; padding: 1rem; border-radius: 4px; overflow-x: auto;">
+from mcp.server import Server
+from mcp.types import Tool, TextContent
+
+# Create server
+server = Server("my-tools")
+
+# Define a tool
+@server.tool()
+async def calculate(operation: str, a: float, b: float) -> float:
+    """Perform basic calculations"""
+    if operation == "add":
+        return a + b
+    elif operation == "subtract":
+        return a - b
+    elif operation == "multiply":
+        return a * b
+    elif operation == "divide":
+        return a / b if b != 0 else "Error: Division by zero"
+
+# Run server
+if __name__ == "__main__":
+    server.run()</pre>
+
+                <h3>MCP Server Components</h3>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>Tool Definition</h3>
+                        <p>Define what the tool does, its parameters, and return type using standard schemas.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Tool Implementation</h3>
+                        <p>The actual code that executes when the tool is called by an AI client.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Resource Providers</h3>
+                        <p>Expose data sources (files, databases, APIs) that AI can access.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Prompt Templates</h3>
+                        <p>Pre-defined prompts that users or AI can invoke for common tasks.</p>
+                    </div>
+                </div>
+
+                <h3>Popular MCP Server Types</h3>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>Database Servers</h3>
+                        <p>Provide tools for querying and managing databases - PostgreSQL, MySQL, MongoDB, etc.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>File System Servers</h3>
+                        <p>Access local or cloud file systems - read, write, search files and directories.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>API Integration Servers</h3>
+                        <p>Connect to external APIs - GitHub, Slack, Google, AWS, etc.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Search Servers</h3>
+                        <p>Provide search capabilities - web search, document search, code search.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Computation Servers</h3>
+                        <p>Perform calculations, data analysis, image processing, etc.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Custom Business Logic</h3>
+                        <p>Implement domain-specific tools for your business needs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Using MCP in Applications</h2>
+
+                <h3>Connecting to MCP Servers</h3>
+                <pre style="background: #f5f5f5; padding: 1rem; border-radius: 4px; overflow-x: auto;">
+# Configuration file (mcp.json)
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/files"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "your-token"
+      }
+    },
+    "database": {
+      "command": "python",
+      "args": ["database_server.py"],
+      "env": {
+        "DB_CONNECTION": "postgresql://..."
+      }
+    }
+  }
+}</pre>
+
+                <h3>MCP Client Applications</h3>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>Claude Desktop</h3>
+                        <p>Anthropic's desktop app with built-in MCP support. Connect to any MCP server.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>IDEs & Editors</h3>
+                        <p>VS Code, Cursor, and other editors with MCP integration for AI-powered development.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>Custom Applications</h3>
+                        <p>Build your own AI applications with MCP client libraries in Python, TypeScript, etc.</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>AI Agents</h3>
+                        <p>Agentic systems that use MCP to access tools and resources dynamically.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>MCP Ecosystem</h2>
+
+                <h3>Official MCP Servers</h3>
+                <ul>
+                    <li><strong>Filesystem:</strong> Access local files and directories</li>
+                    <li><strong>GitHub:</strong> Interact with GitHub repositories, issues, PRs</li>
+                    <li><strong>Google Drive:</strong> Access Google Drive files and folders</li>
+                    <li><strong>Slack:</strong> Send messages, read channels, manage workspace</li>
+                    <li><strong>PostgreSQL:</strong> Query and manage PostgreSQL databases</li>
+                    <li><strong>Puppeteer:</strong> Browser automation and web scraping</li>
+                </ul>
+
+                <h3>Community MCP Servers</h3>
+                <ul>
+                    <li>Weather APIs</li>
+                    <li>Email services</li>
+                    <li>Calendar integration</li>
+                    <li>Payment processing</li>
+                    <li>Analytics platforms</li>
+                    <li>CRM systems</li>
+                    <li>And hundreds more...</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>Finding MCP Servers</h3>
+                    <p>Explore the growing ecosystem:</p>
+                    <ul>
+                        <li><strong>Official Registry:</strong> modelcontextprotocol.io</li>
+                        <li><strong>GitHub:</strong> Search for "mcp-server"</li>
+                        <li><strong>npm:</strong> Packages with "@modelcontextprotocol" scope</li>
+                        <li><strong>PyPI:</strong> Search for "mcp" packages</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Best Practices</h2>
+
+                <h3>Server Development</h3>
+                <ul>
+                    <li>Follow MCP specification strictly</li>
+                    <li>Provide clear tool descriptions</li>
+                    <li>Implement proper error handling</li>
+                    <li>Use semantic versioning</li>
+                    <li>Document all tools and resources</li>
+                    <li>Include usage examples</li>
+                </ul>
+
+                <h3>Security</h3>
+                <ul>
+                    <li>Validate all inputs</li>
+                    <li>Implement authentication when needed</li>
+                    <li>Use environment variables for secrets</li>
+                    <li>Follow principle of least privilege</li>
+                    <li>Audit tool usage</li>
+                    <li>Rate limit requests</li>
+                </ul>
+
+                <h3>Performance</h3>
+                <ul>
+                    <li>Cache expensive operations</li>
+                    <li>Implement timeouts</li>
+                    <li>Use async operations</li>
+                    <li>Batch requests when possible</li>
+                    <li>Monitor server performance</li>
+                </ul>
+
+                <h3>Compatibility</h3>
+                <ul>
+                    <li>Test with multiple MCP clients</li>
+                    <li>Support standard transport methods</li>
+                    <li>Handle version negotiation</li>
+                    <li>Provide fallback options</li>
+                    <li>Document requirements clearly</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2>MCP Transport Methods</h2>
+
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>stdio (Standard I/O)</h3>
+                        <p>Communication through standard input/output. Simple, works locally.</p>
+                        <p><strong>Best for:</strong> Local tools, CLI applications</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>HTTP with SSE</h3>
+                        <p>HTTP requests with Server-Sent Events for streaming. Works over network.</p>
+                        <p><strong>Best for:</strong> Remote servers, web applications</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>WebSocket</h3>
+                        <p>Bidirectional communication over WebSocket. Real-time, efficient.</p>
+                        <p><strong>Best for:</strong> Real-time applications, high-frequency updates</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Benefits of MCP</h2>
+
+                <div class="takeaways">
+                    <div class="takeaway-item">
+                        <span class="number">1</span>
+                        <p><strong>Interoperability:</strong> Any AI can use any MCP-compatible tool without custom integration.</p>
+                    </div>
+                    <div class="takeaway-item">
+                        <span class="number">2</span>
+                        <p><strong>Reusability:</strong> Build tools once, use them across all your AI applications.</p>
+                    </div>
+                    <div class="takeaway-item">
+                        <span class="number">3</span>
+                        <p><strong>Community:</strong> Share and discover tools created by the community.</p>
+                    </div>
+                    <div class="takeaway-item">
+                        <span class="number">4</span>
+                        <p><strong>Flexibility:</strong> Easy to switch between different tool implementations.</p>
+                    </div>
+                    <div class="takeaway-item">
+                        <span class="number">5</span>
+                        <p><strong>Future-Proof:</strong> Open standard that evolves with the AI ecosystem.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>The Future: Beyond Tools</h2>
+
+                <p>While MCP provides standardized tool integration, the ultimate AI capability is to use computers the way humans do - through visual interfaces. This is where <strong>Computer Use</strong> comes in...</p>
+
+                <div class="highlight-box">
+                    <h3>From Specific Tools to Universal Access</h3>
+                    <p><strong>MCP:</strong> Standardized access to specific tools and APIs</p>
+                    <p><strong>Computer Use:</strong> AI that can use any software through visual interfaces</p>
+                    <p>Both approaches are complementary - MCP for efficient, structured access; Computer Use for universal compatibility.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="cta-box">
+                    <h2>Ready for the Ultimate Capability?</h2>
+                    <p>MCP provides standardized tool access, but what if AI could use any software? Learn about Computer Use next.</p>
+                    <div class="cta-buttons">
+                        <a href="../../learnings/computer-use.html" class="cta-button primary">Next: Computer Use →</a>
+                        <a href="../../learnings/agentic/tool-calling.html" class="cta-button secondary">← Back to Tools</a>
+                    </div>
+                </div>
+            </section></article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AI Applications Blog. Exploring what's possible with AI technology.</p>
+            <p class="footer-note">This blog is hosted on GitHub Pages. <a href="https://github.com" target="_blank">Learn more about GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>

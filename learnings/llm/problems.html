@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Understand the limitations and problems of Large Language Models - stateless nature, hallucinations, knowledge cutoff, and solutions">
+    <meta name="keywords" content="LLM Limitations, LLM Problems, AI Limitations, Hallucinations, Stateless">
+    <title>LLM Problems & Limitations - ABCD of AI</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/style-enhanced.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1 class="logo"><a href="../../index.html"><img src="../../images/AD.png" alt="AD Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">ABCD of AI</a></h1>
+                                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Learnings ▾</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🤖</span>
+                                <div>
+                                    <strong>Text AI (LLMs) ›</strong>
+                                    <small>Understand and generate text</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../../learnings/llm/index.html" class="submenu-item">
+                                        <span class="submenu-icon">📖</span>
+                                        <div>
+                                            <strong>What is LLM?</strong>
+                                            <small>Understanding Large Language Models</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/llm/best-practices.html" class="submenu-item">
+                                        <span class="submenu-icon">✨</span>
+                                        <div>
+                                            <strong>Best Practices</strong>
+                                            <small>How to use LLMs effectively</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/llm/problems.html" class="submenu-item">
+                                        <span class="submenu-icon">⚠️</span>
+                                        <div>
+                                            <strong>Problems & Limitations</strong>
+                                            <small>What LLMs cannot do</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="../../learnings/rag.html" class="dropdown-item">
+                                <span class="dropdown-icon">📚</span>
+                                <div>
+                                    <strong>AI With Memory (RAG)</strong>
+                                    <small>Access documents and databases</small>
+                                </div>
+                            </a>
+                            <div class="dropdown-item has-submenu">
+                                <span class="dropdown-icon">🎯</span>
+                                <div>
+                                    <strong>Agentic AI ›</strong>
+                                    <small>Autonomous AI that plans and acts</small>
+                                </div>
+                                <div class="submenu">
+                                    <a href="../../learnings/agentic/index.html" class="submenu-item">
+                                        <span class="submenu-icon">🤖</span>
+                                        <div>
+                                            <strong>What is Agentic AI?</strong>
+                                            <small>Understanding autonomous AI agents</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/tool-calling.html" class="submenu-item">
+                                        <span class="submenu-icon">🔧</span>
+                                        <div>
+                                            <strong>Tool Calling</strong>
+                                            <small>Give AI access to functions and APIs</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/mcp.html" class="submenu-item">
+                                        <span class="submenu-icon">🔌</span>
+                                        <div>
+                                            <strong>MCP Server</strong>
+                                            <small>Universal protocol to connect tools</small>
+                                        </div>
+                                    </a>
+                                    <a href="../../learnings/agentic/full-workflow.html" class="submenu-item">
+                                        <span class="submenu-icon">🔄</span>
+                                        <div>
+                                            <strong>Full Workflow</strong>
+                                            <small>Complete agentic AI system</small>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="../../news.html">News</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">⚠️ LLM Problems & Limitations</h1>
+                <p class="hero-subtitle">Understanding What LLMs Cannot Do</p>
+            </div>
+        </section>
+
+        <article class="container">
+            <section class="content-section">
+                <h2>⚠️ The Stateless Problem</h2>
+                <div class="highlight-box" style="background: #f0f8ff; border: 2px solid #4a90e2;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr style="background: white;">
+                            <td style="padding: 1rem; border: 1px solid #ddd; width: 50%;">
+                                <strong>👤 You:</strong> Hi! My name is Arpan.
+                            </td>
+                            <td style="padding: 1rem; border: 1px solid #ddd; width: 50%; background: #e3f2fd;">
+                                <strong>🤖 LLM:</strong> Hello Arpan! How can I help you?
+                            </td>
+                        </tr>
+                        <tr style="background: white;">
+                            <td style="padding: 1rem; border: 1px solid #ddd;">
+                                <strong>👤 You:</strong> Do you know my name?
+                            </td>
+                            <td style="padding: 1rem; border: 1px solid #ddd; background: #ffebee;">
+                                <strong>🤖 LLM:</strong> I don't know your name. Could you tell me?
+                            </td>
+                        </tr>
+                    </table>
+                    <p style="margin-top: 1rem; padding: 1rem; background: #fff3cd; border-radius: 4px;"><strong>Why?</strong> LLMs have no memory between requests. Each conversation is independent!</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Major Limitations</h2>
+
+                <div class="myth-fact">
+                    <div class="myth">
+                        <h3>❌ Knowledge Cutoff</h3>
+                        <p>LLMs only know information from their training data, which has a specific cutoff date. They cannot access information about events after that date.</p>
+                        <p><strong>Impact:</strong> Cannot provide current news, recent research, or up-to-date information.</p>
+                    </div>
+                    <div class="fact">
+                        <h3>✓ Solution: RAG</h3>
+                        <p>Retrieval-Augmented Generation (RAG) solves this by allowing LLMs to access external, up-to-date information sources.</p>
+                        <p><a href="../../learnings/rag.html"><strong>Learn about RAG →</strong></a></p>
+                    </div>
+                </div>
+
+                <div class="myth-fact">
+                    <div class="myth">
+                        <h3>❌ No Real-Time Data</h3>
+                        <p>Cannot access live data, current weather, stock prices, or real-time information from the internet.</p>
+                        <p><strong>Impact:</strong> Limited to static knowledge from training.</p>
+                    </div>
+                    <div class="fact">
+                        <h3>✓ Solution: Tools</h3>
+                        <p>Function calling and tools allow LLMs to access APIs, databases, and real-time data sources.</p>
+                        <p><a href="../../learnings/agentic/tool-calling.html"><strong>Learn about Tools →</strong></a></p>
+                    </div>
+                </div>
+
+                <div class="myth-fact">
+                    <div class="myth">
+                        <h3>❌ Hallucinations</h3>
+                        <p>May generate plausible-sounding but incorrect or fabricated information, especially when uncertain.</p>
+                        <p><strong>Impact:</strong> Requires fact-checking for critical applications.</p>
+                    </div>
+                    <div class="fact">
+                        <h3>✓ Solution: RAG + Verification</h3>
+                        <p>Grounding responses in retrieved documents and implementing verification steps reduces hallucinations.</p>
+                        <p><strong>Best Practice:</strong> Always verify critical information.</p>
+                    </div>
+                </div>
+
+                <div class="myth-fact">
+                    <div class="myth">
+                        <h3>❌ No External Actions</h3>
+                        <p>Cannot interact with external systems, send emails, update databases, or perform actions beyond text generation.</p>
+                        <p><strong>Impact:</strong> Limited to passive information processing.</p>
+                    </div>
+                    <div class="fact">
+                        <h3>✓ Solution: Agentic AI + Tools</h3>
+                        <p>Combining LLMs with agentic capabilities and tools enables action-taking and system integration.</p>
+                        <p><a href="../../learnings/agentic/index.html"><strong>Learn about Agentic AI →</strong></a></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="cta-box">
+                    <h2>Ready to Overcome These Limitations?</h2>
+                    <p>Learn how to extend LLM capabilities with external knowledge and real-time data.</p>
+                    <div class="cta-buttons">
+                        <a href="../../learnings/rag.html" class="cta-button primary">Next: RAG →</a>
+                        <a href="../../learnings/llm/best-practices.html" class="cta-button secondary">← Back to Best Practices</a>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ABCD of AI - Explaining AI in Simple Terms</p>
+            <p class="footer-note">📚 Educational Resource | 💡 Making tough AI concepts easy with basic examples</p>
+            <p class="footer-note">Built with ❤️ for learners everywhere</p>
+        </div>
+    </footer>
+</body>
+</html>

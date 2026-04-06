@@ -1,0 +1,72 @@
+<!-- ============================================
+     ANALYTICS & TRACKING SNIPPET
+     Add this code to ALL HTML pages
+     ============================================ -->
+
+<!-- Add this BEFORE closing </head> tag -->
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX'); // Replace with your Measurement ID
+</script>
+
+<!-- ============================================ -->
+
+<!-- Add this BEFORE closing </body> tag -->
+
+<!-- Visitor Counter -->
+<div style="text-align: center; padding: 1rem; color: #6b7280; font-size: 0.9rem;">
+    👥 Total Visitors: <span id="visitor-count">Loading...</span>
+</div>
+
+<script>
+// Simple visitor counter using CountAPI
+fetch('https://api.countapi.xyz/hit/ai-learning-hub/visits')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('visitor-count').textContent = data.value.toLocaleString();
+    })
+    .catch(error => {
+        document.getElementById('visitor-count').textContent = 'N/A';
+    });
+</script>
+
+<!-- ============================================ -->
+
+<!-- OPTIONAL: Add Reactions/Comments (Utterances) -->
+<!-- Add this where you want comments to appear -->
+
+<div class="reactions-section" style="margin-top: 3rem; padding: 2rem; background: #f9fafb; border-radius: 8px;">
+    <h3 style="margin-bottom: 1rem;">💬 Your Feedback</h3>
+    <script src="https://utteranc.es/client.js"
+            repo="YOUR-USERNAME/ai-learning-hub"
+            issue-term="pathname"
+            theme="github-light"
+            crossorigin="anonymous"
+            async>
+    </script>
+</div>
+
+<!-- ============================================
+     SETUP INSTRUCTIONS:
+     
+     1. Google Analytics:
+        - Go to https://analytics.google.com
+        - Create account and property
+        - Get Measurement ID (G-XXXXXXXXXX)
+        - Replace G-XXXXXXXXXX above with your ID
+     
+     2. Visitor Counter:
+        - No setup needed! Works immediately
+        - Change 'ai-learning-hub' to your site name
+     
+     3. Utterances (Comments):
+        - Go to https://utteranc.es
+        - Install GitHub app on your repository
+        - Replace YOUR-USERNAME with your GitHub username
+     
+     ============================================ -->
